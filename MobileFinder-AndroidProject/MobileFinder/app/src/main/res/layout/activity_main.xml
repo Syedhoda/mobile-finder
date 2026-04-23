@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F0ED"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📱 Mobile Finder"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#1A1A1A"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Clap twice or say &quot;mobile&quot; to ring your phone"
+            android:textSize="14sp"
+            android:textColor="#888888"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Status card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:orientation="vertical"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Enable Listener"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A1A"/>
+
+                <Switch
+                    android:id="@+id/switchEnable"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:enabled="false"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Requesting permissions..."
+                android:textSize="13sp"
+                android:textColor="#888888"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+        <!-- Clap toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="👏" android:textSize="24sp" android:layout_marginEnd="12dp"/>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Clap Detection" android:textSize="15sp"
+                    android:textStyle="bold" android:textColor="#1A1A1A"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Clap twice quickly to trigger" android:textSize="12sp"
+                    android:textColor="#888888"/>
+            </LinearLayout>
+
+            <Switch android:id="@+id/switchClap"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:checked="true"/>
+        </LinearLayout>
+
+        <!-- Voice toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="🗣️" android:textSize="24sp" android:layout_marginEnd="12dp"/>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Voice Detection" android:textSize="15sp"
+                    android:textStyle="bold" android:textColor="#1A1A1A"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text='Say "mobile", "phone", or "ring"' android:textSize="12sp"
+                    android:textColor="#888888"/>
+            </LinearLayout>
+
+            <Switch android:id="@+id/switchVoice"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:checked="true"/>
+        </LinearLayout>
+
+        <!-- Settings card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:orientation="vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Settings" android:textSize="16sp"
+                android:textStyle="bold" android:textColor="#1A1A1A"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Clap Sensitivity"
+                    android:textSize="13sp" android:textColor="#555555"/>
+                <SeekBar android:id="@+id/seekSensitivity"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1.5" android:max="100" android:progress="50"/>
+                <TextView android:id="@+id/tvSensitivity"
+                    android:layout_width="40dp" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="#1A1A1A"
+                    android:gravity="end" android:text="50%"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Alarm Volume"
+                    android:textSize="13sp" android:textColor="#555555"/>
+                <SeekBar android:id="@+id/seekVolume"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1.5" android:max="100" android:progress="80"/>
+                <TextView android:id="@+id/tvVolume"
+                    android:layout_width="40dp" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="#1A1A1A"
+                    android:gravity="end" android:text="80%"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Test button -->
+        <Button
+            android:id="@+id/btnTest"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="🔔  Test Alarm"
+            android:textSize="16sp"
+            android:backgroundTint="#1D9E75"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="32dp"/>
+
+    </LinearLayout>
+</ScrollView>
